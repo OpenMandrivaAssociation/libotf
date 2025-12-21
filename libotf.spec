@@ -10,6 +10,11 @@ Group:		System/Internationalization
 License:	LGPLv2+
 Url:		https://www.m17n.org/libotf/
 Source0:	http://savannah.c3sl.ufpr.br/m17n/%{name}-%{version}.tar.gz
+BuildRequires:	autoconf
+BuildRequires:	automake
+BuildRequires:	libtool-base
+BuildRequires:	slibtool
+BuildRequires:	make
 BuildRequires:	pkgconfig(freetype2)
 BuildRequires:	pkgconfig(x11)
 BuildRequires:	pkgconfig(xaw7)
