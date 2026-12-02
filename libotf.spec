@@ -5,10 +5,10 @@
 Summary:        Library for handling OpenType fonts
 Name:           libotf
 Version:        0.9.16
-Release:        2
+Release:        3
 Group:		System/Internationalization
 License:	LGPLv2+
-Url:		https://www.m17n.org/libotf/
+Url:		https://savannah.nongnu.org/projects/m17n
 Source0:	http://savannah.c3sl.ufpr.br/m17n/%{name}-%{version}.tar.gz
 BuildRequires:	autoconf
 BuildRequires:	automake
