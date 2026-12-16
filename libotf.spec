@@ -57,14 +57,10 @@ Headers of %{name} for development.
 %setup -q
 
 %build
+# aclocal must see slibtool's LT_INIT. The libtool-base copy makes the
+# generated libtool script a stub that exits 0 and builds no library.
+export ACLOCAL_PATH=/usr/share/slibtool
 %configure --disable-static
-# slibtoolize installs ltmain.sh, and that file exits 0. The generated
-# libtool script then builds nothing, so otfdump cannot find libotf.la.
-cat > libtool << 'EOF'
-#!/bin/sh
-exec slibtool-shared "$@"
-EOF
-chmod +x libtool
 %make_build
 
 %install
