@@ -12,7 +12,6 @@ Url:		https://savannah.nongnu.org/projects/m17n
 Source0:	http://savannah.c3sl.ufpr.br/m17n/%{name}-%{version}.tar.gz
 BuildRequires:	autoconf
 BuildRequires:	automake
-BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:	pkgconfig(freetype2)
@@ -48,7 +47,7 @@ Libotf library.
 %package -n	%{devname}
 Summary:	Development files for %{name}
 Group:		Development/C
-Requires:	%{libname} = %{version}-%{release}
+Requires:	%{libname} = %{EVRD}
 Provides:	%{name}-devel = %{version}-%{release}
 
 %description -n	%{devname}
@@ -59,6 +58,13 @@ Headers of %{name} for development.
 
 %build
 %configure --disable-static
+# slibtoolize installs ltmain.sh, and that file exits 0. The generated
+# libtool script then builds nothing, so otfdump cannot find libotf.la.
+cat > libtool << 'EOF'
+#!/bin/sh
+exec slibtool-shared "$@"
+EOF
+chmod +x libtool
 %make_build
 
 %install
